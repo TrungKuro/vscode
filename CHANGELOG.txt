@@ -1,0 +1,159 @@
+═══════════════════════════════════════════════════════════════════
+ AI WEB BROWSER - CHANGELOG
+═══════════════════════════════════════════════════════════════════
+
+[v1.0.0] - 2025-11-10
+─────────────────────────────────────────────────────────────────
+
+🎉 INITIAL RELEASE
+
+Core Features:
+  ✅ Embedded web browser in VSCode editor area
+  ✅ AI chat assistant powered by Google Gemini
+  ✅ 80/20 split layout (browser left, chat right)
+  ✅ Secure webview implementation
+  ✅ Command palette integration
+
+Browser Component:
+  ✅ Load external websites
+  ✅ Full navigation support (click links)
+  ✅ Auto-updating URL bar
+  ✅ Loading state feedback
+  ✅ Error handling for failed loads
+  ✅ No auto-load on startup
+
+Chat Component:
+  ✅ Google Gemini API integration (gemini-2.5-flash)
+  ✅ Smart URL context injection
+  ✅ Chat history during session
+  ✅ Markdown-like message formatting
+  ✅ API key configuration via VSCode settings
+
+Security:
+  ✅ nodeIntegration: false
+  ✅ contextIsolation: true
+  ✅ sandbox: true
+  ✅ Isolated session partition
+
+Files Added:
+  • src/vs/workbench/contrib/aiWeb/browser/aiWebEditorInput.ts
+  • src/vs/workbench/contrib/aiWeb/browser/aiWebEditorPane.ts
+  • src/vs/workbench/contrib/aiWeb/browser/aiWeb.contribution.ts
+
+Files Modified:
+  • src/vs/workbench/workbench.common.main.ts (import contribution)
+  • src/vs/code/electron-main/app.ts (allow webview navigation)
+  • src/vs/platform/windows/electron-main/windows.ts (enable webviewTag)
+
+Documentation:
+  ✅ Comprehensive README.md
+  ✅ QUICKSTART.txt guide
+  ✅ env.example with instructions
+  ✅ CHANGELOG.txt (this file)
+
+
+─────────────────────────────────────────────────────────────────
+
+🔧 UPGRADE LOG
+
+[2025-11-10] Navigation Fix
+─────────────────────────────────────────────────────────────────
+Issue: "webContents#will-navigate: Prevented webcontent navigation"
+Fix: Modified src/vs/code/electron-main/app.ts
+  - Allow navigation for webview type content
+  - Users can now click links and browse naturally
+
+[2025-11-10] Smart URL Context
+─────────────────────────────────────────────────────────────────
+Enhancement: AI only includes URL when relevant
+Implementation:
+  - Regex pattern matching for webpage-related questions
+  - "Summarize this page" → Includes URL ✅
+  - "What is AI?" → No URL ❌
+
+[2025-11-10] Loading State Feedback
+─────────────────────────────────────────────────────────────────
+Enhancement: Better UX for page loading
+Implementation:
+  - "Load" button shows "Loading..." state
+  - Button disabled during load
+  - Visual feedback (opacity, cursor)
+
+[2025-11-10] Auto-load Removed
+─────────────────────────────────────────────────────────────────
+Enhancement: Cleaner startup experience
+Change: No auto-load on opening AI Web Browser
+User must explicitly click "Load" button
+
+
+─────────────────────────────────────────────────────────────────
+
+📋 KNOWN ISSUES
+
+1. Electron Desktop Only
+   - Web version doesn't support embedded browser
+   - CSP restrictions in web browsers
+
+2. Limited AI Context
+   - AI only knows the URL, not page content
+   - Future: Add DOM extraction for full content analysis
+
+3. Some Sites Block Embedding
+   - X-Frame-Options: DENY blocks loading
+   - Social media and banking sites often restricted
+
+4. Chat History Not Persistent
+   - Resets when closing AI Web Browser
+   - Future: Save to workspace storage
+
+
+─────────────────────────────────────────────────────────────────
+
+🚀 PLANNED FEATURES
+
+Short-term (v1.1.0):
+  ⬜ Back/Forward navigation buttons
+  ⬜ Refresh button
+  ⬜ Show page title
+  ⬜ Better error messages
+  ⬜ Chat history persistence
+
+Medium-term (v1.2.0):
+  ⬜ DOM content extraction
+  ⬜ Accurate page content analysis
+  ⬜ Multiple browser tabs
+  ⬜ Bookmarks system
+
+Long-term (v2.0.0):
+  ⬜ Screenshot analysis (vision models)
+  ⬜ Built-in DevTools
+  ⬜ Collaborative browsing
+  ⬜ Advanced AI interactions
+
+
+─────────────────────────────────────────────────────────────────
+
+📊 STATISTICS
+
+Total Files Modified: 3
+Total Lines Added: ~900
+Total Lines Modified: ~50
+Compile Time: ~2-5 minutes
+Test Coverage: Manual testing (vnexpress.net, rikkeisoft.com, google.com)
+
+
+─────────────────────────────────────────────────────────────────
+
+🙏 CREDITS
+
+Base: Microsoft Visual Studio Code
+AI: Google Gemini API (gemini-2.5-flash)
+Architecture: VSCode Core Modification
+Purpose: Educational demonstration
+
+
+═══════════════════════════════════════════════════════════════════
+For detailed documentation, see README.md
+For quick setup, see QUICKSTART.txt
+═══════════════════════════════════════════════════════════════════
+
