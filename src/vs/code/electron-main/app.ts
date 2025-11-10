@@ -412,9 +412,16 @@ export class CodeApplication extends Disposable {
 			}
 
 			// Block any in-page navigation
+			// EXCEPT for AI Web Browser webview (identified by type: 'webview')
 			contents.on('will-navigate', event => {
-				this.logService.error('webContents#will-navigate: Prevented webcontent navigation');
+				// Allow navigation in AI Web Browser webview
+				// Webview tags have type 'webview' and hostWebContents pointing to parent
+				if (contents.getType() === 'webview') {
+					this.logService.trace('[aiWeb] webContents#will-navigate: Allowing navigation for webview');
+					return; // Allow navigation
+				}
 
+				this.logService.error('webContents#will-navigate: Prevented webcontent navigation');
 				event.preventDefault();
 			});
 
